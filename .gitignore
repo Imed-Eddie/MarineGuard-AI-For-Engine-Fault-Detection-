@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local datasets and model artifacts (keep directory placeholders)
+#ml/datasets/original/*
+# !ml/datasets/original/.gitkeep
+# ml/datasets/processed/*
+# !ml/datasets/processed/.gitkeep
+# ml/artifacts/*
+# !ml/artifacts/.gitkeep
+
+# Secrets (allow safe examples)
+.env
+.env.*
+!.env.example
+
+# Editors
+.vscode/
+.idea/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files and generated caches
+*.tmp
+*.temp
+*.swp
+*.swo
+*.log
+.cache/
+.cache*/
+**/__pycache__/
