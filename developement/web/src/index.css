@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/*
+ * MarineGuard combines the paper-and-ink editorial reference with the deep sea dashboard.
+ */
+@theme {
+  --font-sans: "Hanken Grotesk", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Archivo", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-canvas: #ecefe8;
+  --color-panel: #f8f9f5;
+  --color-raised: #e2e9e7;
+  --color-line: #c5d0d0;
+  --color-ink: #0b1f33;
+  --color-muted: #56697c;
+  --color-subtle: #637d88;
+  --color-signal: #e8541e;
+  --color-signal-strong: #c94316;
+  --color-alert: #b83a25;
+  --color-alert-50: rgb(184 58 37 / 0.10);
+  --color-ok: #16744e;
+  --color-ok-50: rgb(22 116 78 / 0.10);
+  --color-brass: #e8541e;
+  --color-brass-50: rgb(232 84 30 / 0.12);
+
+  /* Darkest navy (footer, hero base) and the text colours used on it. */
+  --color-deep: #020b15;
+  --color-deep-line: #1a3554;
+  --color-on-deep: #eef6fa;
+  --color-on-deep-muted: #b3c9d6;
+  --color-on-deep-accent: #ff7a45;
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -28px rgb(0 0 0 / 0.65);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply text-ink antialiased;
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(rgb(11 31 51 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(11 31 51 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-signal;
+  }
+  ::selection {
+    @apply bg-signal text-white;
+  }
+}
+
+@keyframes mg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mg-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes mg-wave-slow {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mg-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes mg-ping {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes mg-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.mg-rise {
+  animation: mg-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mg-rise-delay {
+  animation-delay: 0.15s;
+}
+
+.mg-page {
+  animation: mg-fade 0.45s ease-out both;
+}
+
+/* Persistent vessel layer; scene rotation follows page scroll in ScrollShipBackground. */
+.mg-scroll-ship {
+  contain: paint;
+}
+
+.mg-wave-track {
+  animation: mg-wave 22s linear infinite;
+}
+
+.mg-wave-track-slow {
+  animation: mg-wave-slow 34s linear infinite;
+}
+
+/* Sonar rings behind the engine model on the home hero. */
+.mg-ping {
+  animation: mg-ping 4.8s ease-out infinite;
+}
+
+.mg-ping-delay {
+  animation-delay: 1.6s;
+}
+
+/* Brass hairline that draws in under page titles. */
+.mg-rule {
+  background: linear-gradient(90deg, var(--color-brass), transparent);
+}
+
+/* Hero grid texture: fine lines on the deep band only. */
+.mg-grid {
+  background-image:
+    linear-gradient(rgb(94 234 212 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(94 234 212 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* A slow scan line across the hero band; decorative only. */
+.mg-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(94 234 212 / 0.05), transparent);
+  height: 40%;
+  animation: mg-sweep 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .mg-rise,
+  .mg-page,
+  .mg-wave-track,
+  .mg-wave-track-slow,
+  .mg-ping,
+  .mg-scroll-ship,
+  .mg-scan::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "version": "modele_2_distance_profiles_v1",
+  "source_dataset": "ml/models/fault_classification/dataset_model2_diagnosis.csv",
+  "source_dataset_rows": 62877,
+  "features": 67,
+  "window_size": 20,
+  "loads": {
+    "40": {
+      "classes": [
+        "AC_Fouling",
+        "AF_Clogging",
+        "Injector_Nozzle",
+        "Turbine_Degradation"
+      ],
+      "train_windows": 372,
+      "validation": {
+        "rows": 117,
+        "accuracy": 0.794872,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.78706
+      },
+      "test": {
+        "rows": 117,
+        "accuracy": 0.82906,
+        "balanced_accuracy": 0.833333,
+        "macro_f1": 0.824607
+      }
+    },
+    "60": {
+      "classes": [
+        "AC_Fouling",
+        "AF_Clogging",
+        "Injector_Nozzle",
+        "Pump_Cavitation",
+        "Turbine_Degradation"
+      ],
+      "train_windows": 656,
+      "validation": {
+        "rows": 210,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "test": {
+        "rows": 207,
+        "accuracy": 0.995169,
+        "balanced_accuracy": 0.992,
+        "macro_f1": 0.993721
+      }
+    },
+    "75": {
+      "classes": [
+        "AC_Fouling",
+        "AF_Clogging",
+        "Injector_Nozzle"
+      ],
+      "train_windows": 302,
+      "validation": {
+        "rows": 96,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "test": {
+        "rows": 96,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    },
+    "85": {
+      "classes": [
+        "AC_Fouling",
+        "AF_Clogging",
+        "Injector_Nozzle",
+        "Pump_Cavitation",
+        "Turbine_Degradation"
+      ],
+      "train_windows": 545,
+      "validation": {
+        "rows": 176,
+        "accuracy": 0.920455,
+        "balanced_accuracy": 0.93913,
+        "macro_f1": 0.920353
+      },
+      "test": {
+        "rows": 176,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    }
+  }
+}

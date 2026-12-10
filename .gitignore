@@ -20,8 +20,12 @@ htmlcov/
 # !ml/datasets/original/.gitkeep
 # ml/datasets/processed/*
 # !ml/datasets/processed/.gitkeep
-# ml/artifacts/*
-# !ml/artifacts/.gitkeep
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+
+# Trained model files (exported bundles are not committed)
+*.joblib
+*.pkl
 
 # Secrets (allow safe examples)
 .env
@@ -46,3 +50,16 @@ Desktop.ini
 .cache/
 .cache*/
 **/__pycache__/
+
+# Web build output and dependencies
+node_modules/
+dist/
+
+# MarineGuard runtime model explicitly included
+!ml/artifacts/model1/
+!ml/artifacts/model1/marine_engine_final_models.joblib
+!ml/artifacts/model1/marine_engine_final_models.summary.json
+!ml/artifacts/model2/
+!ml/artifacts/model2/modele_2_profile_bundle.joblib
+!ml/artifacts/model2/modele_2_profile_bundle.summary.json
+

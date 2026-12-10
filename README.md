@@ -2,7 +2,7 @@
 
 MarineGuard is an intelligent marine engine monitoring and fault diagnosis project using machine learning. The project explores methods for identifying abnormal engine behavior and classifying known fault conditions from engine measurements.
 
-> **Status:** Repository initialized. The included notebook contains exploratory data analysis (EDA). Candidate modeling approaches are under consideration; no models are claimed to be trained, deployed, or operational.
+> **Status:** A web application for diagnosis workflows is in place under `developement/`, with a FastAPI backend and a React frontend. Model 1's four-load artifact and Model 2's classifier artifact are included locally. This is a prototype; no model is claimed to be deployed.
 
 ## Objectives
 
@@ -25,13 +25,58 @@ Classify anomalous measurements into five categories: AC Fouling, AF Clogging, I
 
 Planned tools include Python, Jupyter Notebook, NumPy, Pandas, Scikit-learn, Matplotlib, and Seaborn. PyTorch may be used if an autoencoder experiment requires it.
 
+## Application
+
+The `developement/` folder contains the diagnosis application:
+
+- **Backend** (`developement/backend/`): Python, FastAPI, Pydantic, SQLAlchemy, and PostgreSQL (Neon). It provides the diagnosis, history, dashboard, model-status, and PDF report endpoints.
+- **Web** (`developement/web/`): React, TypeScript, Vite, Tailwind CSS, React Router, Recharts, and Lucide. Pages: Dashboard, New Diagnosis (manual form and CSV upload with validation), Diagnosis Results, Diagnosis History, Model Insights, and Settings.
+- **Mobile** (`developement/mobile/`): placeholder only.
+
+### Diagnosis workflow
+
+1. **Stage 1, anomaly detection.** Adapter in `backend/app/ml/model1.py`. Returns normal, anomaly, or no result. A missing model yields no result, which is never shown as Normal or Anomaly.
+2. **Stage 2, fault classification.** Adapter in `backend/app/ml/model2.py`. Runs only on rows Stage 1 reports as ABNORMAL, using the weighted-distance profile bundle exported from `modele_2_.ipynb`. It covers all four load bins and returns the closest available load-specific fault profile. The web app has one sensor reading, while the notebook trains on 20-reading windows; this single-reading estimate is experimental.
+
+### Neon PostgreSQL setup
+
+1. Create a project at [neon.tech](https://neon.tech).
+2. Copy the connection string from the Neon dashboard (**Connect**).
+3. Copy `developement/backend/.env.example` to `developement/backend/.env` and set `DATABASE_URL`. The `.env` file is gitignored. Never commit a real connection string.
+
+### Run locally
+
+Backend (port 8000):
+
+```bash
+cd developement/backend
+python -m venv .venv && .venv\Scripts\activate
+pip install fastapi uvicorn "sqlalchemy>=2" "psycopg[binary]" reportlab pandas numpy scikit-learn joblib python-multipart python-dotenv
+uvicorn app.main:create_app --factory --reload --port 8000
+```
+
+Web (port 5173):
+
+```bash
+cd developement/web
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. API docs are at http://localhost:8000/docs. Test suites: `python -m pytest -q` in the backend and `npm run build` in the web app. See the README in each folder for details.
+
 ## Repository structure
 
 ```text
 .
-├── ml/                 # Dataset guidance and future ML workflows
+├── developement/       # Application code
+│   ├── backend/        # FastAPI service (see backend/README.md)
+│   ├── web/            # React web app (see web/README.md)
+│   └── mobile/         # Placeholder
+├── ml/                 # Dataset guidance and ML workflows
 │   ├── datasets/       # Local original and processed data (not committed)
 │   ├── notebooks/      # EDA and experiment notebooks
+│   ├── models/         # Model-specific folders (READMEs only, no trained models)
 │   ├── preprocessing/  # Future reusable preprocessing code
 │   ├── training/       # Future training scripts
 │   ├── evaluation/     # Future metrics and comparisons
@@ -41,6 +86,15 @@ Planned tools include Python, Jupyter Notebook, NumPy, Pandas, Scikit-learn, Mat
 ```
 
 See [ml/README.md](ml/README.md) for data and artifact guidance.
+
+## Model integration status
+
+- **Model 1 (anomaly detection).** `ml/artifacts/model1/marine_engine_final_models.joblib` contains detectors for loads 40, 60, 75, and 85. The app selects a detector from Engine Speed and shows NORMAL or ABNORMAL. Model 1 uses 59 sensor features; the form accepts the shared 63 sensor inputs also used by Model 2. The app does not train models. If the artifact is missing, Stage 1 shows as unavailable.
+- **Limitation.** Model 1 results are not validated for real-world engine diagnosis. See `developement/backend/README.md` for artifact details and Model 2 load limitations.
+- **CSV test.** `ml/test_data/model1_test.csv` holds 2,000 labelled rows from the original dataset. Uploading it on the Model Test page runs the Model 1 bundle and reports in-sample, illustrative results only (see `ml/test_data/README.md`).
+- **Feature schema.** The form requires the 59 Model 1 sensor inputs. Four other sensor inputs are optional; Model 2 imputes missing optional values using its training medians.
+- **Model 2 (fault classification).** The app uses `ml/artifacts/model2/modele_2_profile_bundle.joblib`, exported from `ml/models/fault_classification/modele_2_.ipynb`. It has load-specific profiles for 40, 60, 75, and 85. Its chronological within-scenario window metrics do not validate the single-reading web adaptation. Details are in `developement/backend/README.md`.
+- **Remaining work.** Validate Model 2 using independent scenario holdouts and validate the single-reading web adaptation with real diagnoses.
 
 ## Architecture
 

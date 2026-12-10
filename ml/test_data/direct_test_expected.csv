@@ -1,0 +1,61 @@
+csv_row,load,label,true_fault_type,stage1,stage1_result,stage2_fault_type,fault_type_result,overall_status
+2,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+3,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+4,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+5,75,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+6,75,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+7,40,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+8,40,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+9,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+10,40,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+11,40,1,Injector_Nozzle,ABNORMAL,correct,Injector_Nozzle,correct,complete
+12,40,1,AC_Fouling,ABNORMAL,correct,AC_Fouling,correct,complete
+13,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+14,40,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+15,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+16,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+17,40,1,Turbine_Degradation,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+18,75,1,AC_Fouling,ABNORMAL,correct,AC_Fouling,correct,complete
+19,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+20,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+21,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+22,75,1,AC_Fouling,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+23,75,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+24,75,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+25,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+26,75,1,Injector_Nozzle,ABNORMAL,correct,Injector_Nozzle,correct,complete
+27,75,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+28,75,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+29,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+30,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+31,40,1,Turbine_Degradation,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+32,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+33,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+34,40,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+35,40,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+36,40,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+37,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+38,40,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+39,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+40,40,1,Turbine_Degradation,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+41,40,1,Turbine_Degradation,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+42,75,1,AC_Fouling,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+43,40,1,AC_Fouling,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+44,40,1,AC_Fouling,ABNORMAL,correct,AC_Fouling,correct,complete
+45,75,1,AC_Fouling,ABNORMAL,correct,AC_Fouling,correct,complete
+46,40,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+47,75,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+48,40,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+49,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+50,40,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+51,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+52,75,1,AC_Fouling,ABNORMAL,correct,AC_Fouling,correct,complete
+53,40,1,AC_Fouling,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+54,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+55,75,0,Normal,ABNORMAL,wrong,No specific fault type identified,not applicable (normal row),complete
+56,75,1,Injector_Nozzle,ABNORMAL,correct,No specific fault type identified,unnamed,complete
+57,40,1,Turbine_Degradation,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+58,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete
+59,75,1,AF_Clogging,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+60,40,1,AC_Fouling,NORMAL,wrong,,missed (Stage 1 said NORMAL),complete
+61,75,0,Normal,NORMAL,correct,,not applicable (normal row),complete

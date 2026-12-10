@@ -1,0 +1,50 @@
+{
+  "source_dataset": "ml/datasets/processed/Marine_Engine_Cleaned.xls",
+  "rows": 114770,
+  "label_column": "Anomaly State",
+  "scope": "Observed predictions across the complete source dataset; the dataset is not an independent holdout.",
+  "predicted_output_by_load": {
+    "40": {
+      "abnormal": 15082,
+      "normal": 12566
+    },
+    "60": {
+      "abnormal": 13693,
+      "normal": 22722
+    },
+    "75": {
+      "abnormal": 5619,
+      "normal": 14405
+    },
+    "85": {
+      "abnormal": 11734,
+      "normal": 18949
+    }
+  },
+  "observed_confusion_by_load": {
+    "40": {
+      "true_normal": 8850,
+      "false_abnormal": 6281,
+      "missed_abnormal": 3716,
+      "detected_abnormal": 8801
+    },
+    "60": {
+      "true_normal": 13515,
+      "false_abnormal": 931,
+      "missed_abnormal": 9207,
+      "detected_abnormal": 12762
+    },
+    "75": {
+      "true_normal": 9625,
+      "false_abnormal": 242,
+      "missed_abnormal": 4780,
+      "detected_abnormal": 5377
+    },
+    "85": {
+      "true_normal": 11321,
+      "false_abnormal": 1128,
+      "missed_abnormal": 7628,
+      "detected_abnormal": 10606
+    }
+  }
+}

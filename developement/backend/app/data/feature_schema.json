@@ -1,0 +1,385 @@
+{
+  "source": "63 numeric sensor inputs for the two-stage diagnosis. The 59 Model 1 features are required; the remaining four are optional and imputed by Model 2 when omitted.",
+  "feature_count": 63,
+  "features": [
+    {
+      "name": "Charge Air IC Air Temp. In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Charge Air IC Air Temp. Out",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Charge Air IC Cooling Water Temp. In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Charge Air IC Cooling Water Temp. Out",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Charge Air IC Cooling water flow",
+      "unit": "m3/h",
+      "category": "flow / fuel / air",
+      "required_for_model1": true
+    },
+    {
+      "name": "Charge Air Press.",
+      "unit": "kgf/cm2",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Cooling Water Temp. Engine In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Cooling Water Temp. Engine Out I",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Cooling Water Temp. Engine Out II",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Cooling Water Temp. Engine Out III",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Effective Efficiency",
+      "unit": "%",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Effective Work No.1",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Effective Work No.2",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Effective Work No.3",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Engine Cooling water flow",
+      "unit": "m3/h",
+      "category": "flow / fuel / air",
+      "required_for_model1": true
+    },
+    {
+      "name": "Engine Speed",
+      "unit": "rpm",
+      "category": "operating / load",
+      "required_for_model1": true
+    },
+    {
+      "name": "Engine room Temp.",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Exh. Gas Mass Flow",
+      "unit": "kg/s",
+      "category": "flow / fuel / air",
+      "required_for_model1": true
+    },
+    {
+      "name": "Exh.Gas Power",
+      "unit": "kW",
+      "category": "other",
+      "required_for_model1": true
+    },
+    {
+      "name": "Exh.Gas Temp. Turbine In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Exh.Gas Temp. Turbine Out",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Exh.Gas Total Power",
+      "unit": "kW",
+      "category": "other",
+      "required_for_model1": true
+    },
+    {
+      "name": "Exh.Gas Vol. Flow (From Engine Speed)",
+      "unit": "NL/min",
+      "category": "flow / fuel / air",
+      "required_for_model1": false
+    },
+    {
+      "name": "Fresh Cooling Water Press.",
+      "unit": "V",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Fuel Flow",
+      "unit": "m3/h",
+      "category": "flow / fuel / air",
+      "required_for_model1": true
+    },
+    {
+      "name": "Fuel Injector Cooling Oil Press.",
+      "unit": "V",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Fuel Oil Temp. Flow meter In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Fuel Temp.",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Fuel transfer pump Press.",
+      "unit": "V",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Indicated Efficiency",
+      "unit": "%",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Indicated Work No.1",
+      "unit": "J",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Indicated Work No.2",
+      "unit": "J",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Indicated Work No.3",
+      "unit": "J",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Circulating Pump Press.",
+      "unit": "V",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Cooling Water Temp. In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Cooling Water Temp. Out",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": false
+    },
+    {
+      "name": "LO Cooling water flow",
+      "unit": "m3/h",
+      "category": "flow / fuel / air",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Temp. Engine In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Temp. Engine Out",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Temp. TCH In",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "LO Temp. TCH Out",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Loss in Charge Air IC",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Loss with LO",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Loss with cooling water",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Max. In-Cylinder Press. No.1",
+      "unit": "MPa",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Max. In-Cylinder Press. No.2",
+      "unit": "MPa",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Max. In-Cylinder Press. No.3",
+      "unit": "MPa",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Mechanical Efficiency",
+      "unit": "%",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Mechanical Loss",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "No.1 Exh.Gas Temp.",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "No.2 Exh.Gas Temp.",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "No.3 Exh.Gas Temp.",
+      "unit": "°C",
+      "category": "temperature",
+      "required_for_model1": true
+    },
+    {
+      "name": "Sea Cooling Water Press.",
+      "unit": "V",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "Shaft Power",
+      "unit": "kW",
+      "category": "other",
+      "required_for_model1": true
+    },
+    {
+      "name": "Shaft Torque",
+      "unit": "Nm",
+      "category": "other",
+      "required_for_model1": true
+    },
+    {
+      "name": "TCH LO Cooling water flow",
+      "unit": "m3/h",
+      "category": "flow / fuel / air",
+      "required_for_model1": true
+    },
+    {
+      "name": "TCH LO pump Press.",
+      "unit": "V",
+      "category": "pressure / derived pressure",
+      "required_for_model1": true
+    },
+    {
+      "name": "TCH Power",
+      "unit": "kW",
+      "category": "other",
+      "required_for_model1": true
+    },
+    {
+      "name": "Total Effective Work",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Total Heat Loss in Heat Exchangers",
+      "unit": "kW",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Total Indicated work",
+      "unit": "J",
+      "category": "performance / derived",
+      "required_for_model1": true
+    },
+    {
+      "name": "Total Input Energy",
+      "unit": "W",
+      "category": "other",
+      "required_for_model1": false
+    },
+    {
+      "name": "Water Brake Weight",
+      "unit": "kgf",
+      "category": "operating / load",
+      "required_for_model1": false
+    }
+  ],
+  "model1_required_count": 59
+}
